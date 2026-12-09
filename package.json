@@ -1,0 +1,13 @@
+{
+  "name": "k2j",
+  "description": "Like e2e, but both ends are people.",
+  "scripts": {
+    "test": "e2e run"
+  },
+  "devDependencies": {
+    "@e2e-dev/web": "^0.17.2",
+    "e2e": "^0.26.1"
+  },
+  "private": true,
+  "type": "module"
+}
