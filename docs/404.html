@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>k2j.e2e.ts</title>
+<meta name="description" content="1 test. Needs a human to pass.">
+<style>
+  :root { --bg:#0e1014; --win:#171a21; --bar:#1e222b; --line:#2a2f3a; --term:#12141a;
+          --text:#d7dae0; --dim:#6f7787; --k:#c58af9; --s:#9ad98a; --f:#7ab8ff; --ok:#5fd38d; --warn:#f2c14e; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+         display:flex; align-items:center; justify-content:center; padding:16px; }
+  main { width:100%; max-width:720px; }
+  .win { background:var(--win); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
+  .bar { background:var(--bar); border-bottom:1px solid var(--line); padding:11px 16px; font-size:12px; color:#8b93a3; }
+  .dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:#3a4050; margin-right:6px; }
+  pre { margin:0; padding:18px 20px; font:inherit; font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:break-word; }
+  .k{color:var(--k)} .s{color:var(--s)} .f{color:var(--f)} .d{color:var(--dim)} .ok{color:var(--ok);font-weight:700} .w{color:var(--warn)}
+  .term { background:var(--term); border-top:1px solid var(--line); min-height:150px; }
+  .actions { padding:0 20px 20px; background:var(--term); display:flex; flex-wrap:wrap; gap:10px; }
+  button, a.btn { font:inherit; font-size:14px; cursor:pointer; border-radius:8px; padding:11px 16px; text-decoration:none;
+                  border:1px solid var(--line); background:#232834; color:var(--text); }
+  button.primary, a.btn.primary { background:var(--ok); border-color:var(--ok); color:#0b1a12; font-weight:700; }
+  button:hover, a.btn:hover { filter:brightness(1.12); }
+  button:focus-visible, a.btn:focus-visible { outline:2px solid var(--f); outline-offset:2px; }
+  [hidden] { display:none !important; }
+  .cursor { display:inline-block; width:8px; height:1em; background:var(--text); vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation:none; } }
+  .proof { margin-top:14px; display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; justify-content:center; font-size:12px; color:#8b93a3; }
+  .proof a { color:var(--f); }
+  .proof img { display:block; }
+  footer { margin-top:14px; font-size:12px; color:var(--dim); text-align:center; }
+  footer a { color:var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <div class="win">
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> <span id="file">k2j.e2e.ts</span></div>
+<pre><span class="k">import</span> { test } <span class="k">from</span> <span class="s">'e2e'</span>;
+
+<span class="f">test</span>(<span class="s">'Jobin is the right DevRel hire'</span>, <span class="k">async</span> ({ agent }) =&gt; {
+  <span class="k">await</span> agent.<span class="f">act</span>(<span class="s">'run this test'</span>);
+  <span class="k">await</span> agent.<span class="f">act</span>(<span class="s">'book a 15-min call with Jobin'</span>);
+
+  <span class="k">await</span> agent.<span class="f">assert</span>(<span class="s">'the call is on both calendars'</span>);
+});</pre>
+    <pre class="term" id="term" aria-live="polite"><span class="d">$</span> <span class="cursor"></span></pre>
+    <div class="actions">
+      <button class="primary" id="run"><span aria-hidden="true">▶ </span>Run test</button>
+      <button class="primary" id="book" hidden data-cal-link="injob/15min" data-cal-config='{"layout":"month_view"}'>Book a 15-min call</button>
+    </div>
+  </div>
+  <div class="proof">
+    <a href="https://github.com/0xjba/k2j/actions/workflows/e2e.yml" target="_blank" rel="noopener"><img
+       src="https://github.com/0xjba/k2j/actions/workflows/e2e.yml/badge.svg" alt="e2e test status on GitHub Actions" height="20"
+       onerror="this.hidden=true"></a>
+    <span>This page is tested with a real e2e test:
+      <a href="https://github.com/0xjba/k2j/blob/main/tests/k2j.e2e.ts" target="_blank" rel="noopener">tests/k2j.e2e.ts</a></span>
+    <a href="https://github.com/0xjba/k2j" target="_blank" rel="noopener">View the code on GitHub</a>
+  </div>
+  <footer>Written by <a href="https://living-as-jobin.vercel.app">Jobin Ayathil</a>. Not affiliated with e2e, just a fan of the syntax.</footer>
+</main>
+<script>
+  // Cal.com embed loader (from Cal.com's embed snippet). 
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", { origin: "https://cal.com" });
+
+  // The button opens Cal.com in a popup on this page. Only if Cal.com's script fails to load does it open a new tab.
+  let embedFailed = false;
+  const embedScript = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+  if (embedScript) embedScript.addEventListener('error', () => { embedFailed = true; });
+
+  const term = document.getElementById('term');
+  const run = document.getElementById('run');
+  const book = document.getElementById('book');
+  // Who the page is for: /k2j/szymon or /k2j/?to=szymon. Defaults to Kacper.
+  function readName() {
+    let raw = new URLSearchParams(location.search).get('to');
+    if (!raw) {
+      const last = location.pathname.split('/').filter(Boolean).pop() || '';
+      if (!/^(k2j|docs|index\.html|404\.html)$/i.test(last)) { try { raw = decodeURIComponent(last); } catch (e) { raw = ''; } }
+    }
+    const clean = (raw || '').replace(/[^\p{L}\p{M} '-]/gu, '').trim().slice(0, 30);
+    return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Kacper';
+  }
+  const NAME = readName();
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const initial = NAME.charAt(0).toLowerCase();
+  const FILE = (/^[a-z]$/.test(initial) ? initial : 'k') + '2j.e2e.ts';
+  document.title = FILE;
+  document.getElementById('file').textContent = FILE;
+  const KEY = 'k2j-booked-' + NAME.toLowerCase();
+  const wait = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
+  const print = html => { term.insertAdjacentHTML('beforeend', html); };
+  const remember = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  const wasBooked = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+
+  function showPassed() {
+    run.hidden = true; book.hidden = true;
+    term.innerHTML = '<span class="d">$</span> npx e2e run\n\n'
+      + '  <span class="ok">✓</span> run this test\n'
+      + '  <span class="ok">✓</span> book a 15-min call with Jobin\n'
+      + '  <span class="ok">✓</span> the call is on both calendars\n\n'
+      + '  <span class="ok">1 passed</span> <span class="d">· the rest gets verified on the call. See you there, ' + esc(NAME) + '.</span>\n';
+  }
+
+  // Fires only when a booking is really confirmed in the Cal.com window.
+  Cal("on", { action: "bookingSuccessfulV2", callback: () => { remember(); showPassed(); } });
+
+  run.addEventListener('click', async () => {
+    run.hidden = true;
+    term.innerHTML = '<span class="d">$</span> npx e2e run\n';
+    await wait(700);
+    print('\n  <span class="d">running</span> Jobin is the right DevRel hire\n');
+    await wait(900);
+    print('  <span class="ok">✓</span> run this test\n');
+    await wait(900);
+    print('  <span class="w">●</span> book a 15-min call with Jobin\n    <span class="w">needs a human:</span> that part is yours ' + esc(NAME) + '\n');
+    book.hidden = false;
+    book.focus();
+  });
+
+  book.addEventListener('click', () => {
+    if (embedFailed) window.open('https://cal.com/injob/15min', '_blank', 'noopener');
+  });
+
+  if (wasBooked()) showPassed();
+</script>
+</body>
+</html>

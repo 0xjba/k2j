@@ -39,7 +39,7 @@
 <body>
 <main>
   <div class="win">
-    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> k2j.e2e.ts</div>
+    <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span> <span id="file">k2j.e2e.ts</span></div>
 <pre><span class="k">import</span> { test } <span class="k">from</span> <span class="s">'e2e'</span>;
 
 <span class="f">test</span>(<span class="s">'Jobin is the right DevRel hire'</span>, <span class="k">async</span> ({ agent }) =&gt; {
@@ -77,7 +77,23 @@
   const term = document.getElementById('term');
   const run = document.getElementById('run');
   const book = document.getElementById('book');
-  const KEY = 'k2j-booked';
+  // Who the page is for: /k2j/szymon or /k2j/?to=szymon. Defaults to Kacper.
+  function readName() {
+    let raw = new URLSearchParams(location.search).get('to');
+    if (!raw) {
+      const last = location.pathname.split('/').filter(Boolean).pop() || '';
+      if (!/^(k2j|docs|index\.html|404\.html)$/i.test(last)) { try { raw = decodeURIComponent(last); } catch (e) { raw = ''; } }
+    }
+    const clean = (raw || '').replace(/[^\p{L}\p{M} '-]/gu, '').trim().slice(0, 30);
+    return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : 'Kacper';
+  }
+  const NAME = readName();
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const initial = NAME.charAt(0).toLowerCase();
+  const FILE = (/^[a-z]$/.test(initial) ? initial : 'k') + '2j.e2e.ts';
+  document.title = FILE;
+  document.getElementById('file').textContent = FILE;
+  const KEY = 'k2j-booked-' + NAME.toLowerCase();
   const wait = ms => new Promise(r => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms));
   const print = html => { term.insertAdjacentHTML('beforeend', html); };
   const remember = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
@@ -89,7 +105,7 @@
       + '  <span class="ok">✓</span> run this test\n'
       + '  <span class="ok">✓</span> book a 15-min call with Jobin\n'
       + '  <span class="ok">✓</span> the call is on both calendars\n\n'
-      + '  <span class="ok">1 passed</span> <span class="d">· the rest gets verified on the call. See you there, Kacper.</span>\n';
+      + '  <span class="ok">1 passed</span> <span class="d">· the rest gets verified on the call. See you there, ' + esc(NAME) + '.</span>\n';
   }
 
   // Fires only when a booking is really confirmed in the Cal.com window.
@@ -103,7 +119,7 @@
     await wait(900);
     print('  <span class="ok">✓</span> run this test\n');
     await wait(900);
-    print('  <span class="w">●</span> book a 15-min call with Jobin\n    <span class="w">needs a human:</span> that part is yours Kacper\n');
+    print('  <span class="w">●</span> book a 15-min call with Jobin\n    <span class="w">needs a human:</span> that part is yours ' + esc(NAME) + '\n');
     book.hidden = false;
     book.focus();
   });
